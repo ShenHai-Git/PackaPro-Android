@@ -3,311 +3,462 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PackaPro - 把网页打包成桌面软件和安卓 APP</title>
+<title>PackaPro · 网页变应用｜双版本下载</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
   :root{
     --bg:#ffffff;
-    --bg-soft:#f6f8fb;
-    --card:#f6f8fb;
-    --card-hover:#eef2f8;
-    --text:#1f2328;
-    --text-sub:#57606a;
-    --text-mute:#8b949e;
-    --border:#eaecef;
-    --primary:#2f9be8;
-    --primary-hover:#1f8ad8;
-    --grad-a:#38bdf8;
-    --grad-b:#f472b6;
+    --bg-soft:#f5f7fb;
+    --surface:#ffffff;
+    --card:#f7f9fc;
+    --line:#e7ebf2;
+    --ink:#0f131a;
+    --sub:#5a6472;
+    --mute:#8d97a6;
+    --blue:#3b7bf6;
+    --pink:#ef6fb0;
     --chip:#eef2f8;
-    --shadow:0 1px 2px rgba(16,24,40,.06);
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+    --shadow-md:0 12px 32px -12px rgba(15,23,42,.18);
+    --ring:rgba(59,123,246,.14);
   }
   html[data-theme="dark"]{
-    --bg:#0d1117;
-    --bg-soft:#161b22;
-    --card:#1c2128;
-    --card-hover:#232a33;
-    --text:#e6edf3;
-    --text-sub:#9da7b3;
-    --text-mute:#7d8590;
-    --border:#21262d;
-    --primary:#4db4f0;
-    --primary-hover:#6bc2f5;
-    --chip:#232a33;
-    --shadow:0 1px 2px rgba(0,0,0,.4);
+    --bg:#0b0f16;
+    --bg-soft:#11161f;
+    --surface:#0f141c;
+    --card:#161c26;
+    --line:#232b38;
+    --ink:#e8eef7;
+    --sub:#a3aebd;
+    --mute:#798494;
+    --blue:#5b93ff;
+    --pink:#f487bd;
+    --chip:#1b2230;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow-md:0 14px 36px -14px rgba(0,0,0,.7);
+    --ring:rgba(91,147,255,.18);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.6;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
     transition:background .25s ease,color .25s ease;
   }
   a{color:inherit;text-decoration:none}
-  .container{max-width:1200px;margin:0 auto;padding:0 32px}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .center{text-align:center}
 
-  /* ===== 顶部导航 ===== */
+  /* ===== 导航 ===== */
   header{
-    position:sticky;top:0;z-index:50;background:var(--bg);
-    border-bottom:1px solid var(--border);transition:background .25s ease;
+    position:sticky;top:0;z-index:60;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;gap:28px;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
-  .brand img{width:32px;height:32px;border-radius:9px}
-  .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:15px}
-  .nav-links a{color:var(--text-sub);transition:color .15s}
-  .nav-links a:hover{color:var(--text)}
-  .nav-links a.active{color:var(--primary);font-weight:500}
-  .nav-extra{display:flex;align-items:center;gap:18px}
-  .theme-toggle{
-    width:46px;height:26px;border-radius:13px;background:var(--chip);
-    border:1px solid var(--border);position:relative;cursor:pointer;transition:background .2s;flex:none;
+  .nav{display:flex;align-items:center;gap:18px;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+  .brand img{width:30px;height:30px;border-radius:8px;display:block}
+  .navlinks{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:14.5px}
+  .navlinks a{color:var(--sub);transition:color .16s}
+  .navlinks a:hover,.navlinks a.on{color:var(--ink)}
+  .navlinks a.on{font-weight:600}
+  .themebtn{
+    width:64px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--chip);
+    position:relative;cursor:pointer;flex:none;transition:background .2s
   }
-  .theme-toggle .knob{
-    position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
-    background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
-    transition:transform .2s ease;color:#f5b301;font-size:12px;
+  .themebtn .dot{
+    position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+    background:var(--surface);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;
+    font-size:11px;transition:transform .22s cubic-bezier(.4,0,.2,1)
   }
-  html[data-theme="dark"] .theme-toggle .knob{transform:translateX(20px)}
+  html[data-theme="dark"] .themebtn .dot{transform:translateX(34px)}
 
   /* ===== Hero ===== */
-  .hero{background:linear-gradient(180deg,var(--bg-soft) 0%,var(--bg) 100%);overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:80px 0}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;background:var(--chip);
-    border:1px solid var(--border);border-radius:999px;padding:6px 14px;
-    font-size:13px;color:var(--primary);margin-bottom:22px;
+  .hero{position:relative;padding:74px 0 58px;overflow:hidden;text-align:center}
+  .hero::before{
+    content:"";position:absolute;inset:-40% 0 auto 0;height:520px;pointer-events:none;
+    background:
+      radial-gradient(38% 46% at 32% 32%,var(--ring),transparent 70%),
+      radial-gradient(34% 42% at 70% 20%,rgba(239,111,176,.14),transparent 72%);
   }
-  .hero h1{
-    font-size:52px;font-weight:900;letter-spacing:-.5px;line-height:1.15;margin-bottom:20px;
-    background:linear-gradient(92deg,var(--grad-a),var(--grad-b));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  .hero .wrap{position:relative}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:var(--chip);border:1px solid var(--line);font-size:13px;color:var(--blue);margin-bottom:20px
   }
-  .hero p.sub{font-size:20px;color:var(--text-sub);max-width:540px;margin-bottom:34px}
-  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+  .tag i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{
+    font-size:clamp(32px,4.6vw,54px);line-height:1.15;font-weight:900;letter-spacing:-1px;
+    max-width:820px;margin:0 auto 18px
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(96deg,var(--blue),var(--pink));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+  }
+  .lead{font-size:17px;color:var(--sub);max-width:660px;margin:0 auto 32px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 28px;
-    font-size:15px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:14px;font-size:15px;font-weight:700;
+    border:1px solid transparent;cursor:pointer;transition:transform .14s,box-shadow .14s,filter .14s
   }
-  .btn-primary{background:linear-gradient(92deg,var(--grad-a),var(--grad-b));color:#fff}
-  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
-  .btn-ghost{background:var(--chip);color:var(--text);border-color:var(--border)}
-  .btn-ghost:hover{background:var(--card-hover)}
-  .hero-art{display:flex;justify-content:center}
-  .hero-art img{width:280px;height:280px;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(56,189,248,.25))}
-  .hero-meta{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
-  .hero-meta .m{font-size:13px;color:var(--text-mute)}
-  .hero-meta .m b{display:block;font-size:20px;color:var(--text);font-weight:700}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-a{background:linear-gradient(96deg,var(--blue),var(--pink));color:#fff;box-shadow:0 10px 26px -12px rgba(59,123,246,.75)}
+  .btn-a:hover{transform:translateY(-2px);filter:brightness(1.04)}
+  .btn-b{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  .btn-b:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .facts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .fact{
+    display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:12px;
+    background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--sub)
+  }
+  .fact b{color:var(--ink);font-weight:700}
 
-  /* ===== 功能卡片 ===== */
-  .features{padding:64px 0}
-  .section-head{margin-bottom:44px}
-  .section-head.left{text-align:left}
-  .eyebrow{
-    font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-    color:var(--primary);margin-bottom:12px;
+  /* ===== 通用区块 ===== */
+  section{padding:66px 0}
+  .soft{background:var(--bg-soft)}
+  .head{text-align:center;margin-bottom:42px}
+  .kicker{
+    display:block;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+    color:var(--blue);margin-bottom:12px
   }
-  .section-head h2{font-size:32px;font-weight:800;margin-bottom:10px;letter-spacing:-.3px}
-  .section-head p{color:var(--text-sub);font-size:16px}
-  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{
-    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;
-    transition:background .2s ease,transform .15s ease;
-  }
-  .card:hover{background:var(--card-hover);transform:translateY(-3px)}
-  .card .icon{
-    width:46px;height:46px;border-radius:12px;background:var(--chip);display:flex;
-    align-items:center;justify-content:center;font-size:23px;margin-bottom:18px;
-  }
-  .card h3{font-size:18px;font-weight:700;margin-bottom:10px}
-  .card p{font-size:14.5px;color:var(--text-sub)}
+  h2{font-size:clamp(24px,3vw,33px);font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+  .head p{color:var(--sub);font-size:15.5px;max-width:640px;margin:0 auto}
 
-  /* ===== 四步流程 ===== */
-  .how{padding:24px 0 72px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:36px}
-  .step{border-top:1px solid var(--border);padding-top:20px}
-  .step .step-no{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--primary);margin-bottom:10px}
-  .step h3{font-size:17px;font-weight:700;margin-bottom:8px}
-  .step p{font-size:14px;color:var(--text-sub)}
+  /* ===== 截图 ===== */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .shot{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow-md);transition:transform .18s
+  }
+  .shot:hover{transform:translateY(-4px)}
+  .bar{
+    display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);
+    background:var(--card)
+  }
+  .bar .d{width:10px;height:10px;border-radius:50%;display:block;flex:none}
+  .d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+  .bar .name{margin-left:8px;font-size:12.5px;color:var(--mute);letter-spacing:.3px}
+  .shot .pic{display:block;width:100%;background:#fff}
+  .shot .cap{padding:18px 20px 20px}
+  .shot .cap h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
+  .shot .cap p{font-size:13.8px;color:var(--sub)}
+  .shot .cap ul{list-style:none;margin-top:12px;display:grid;gap:7px}
+  .shot .cap li{display:flex;gap:8px;font-size:13px;color:var(--sub);align-items:flex-start}
+  .shot .cap li s{
+    text-decoration:none;flex:none;width:15px;height:15px;border-radius:50%;margin-top:2px;
+    background:linear-gradient(140deg,var(--blue),var(--pink));color:#fff;font-size:9px;
+    display:flex;align-items:center;justify-content:center
+  }
+
+  /* ===== 双版本 ===== */
+  .vers{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .ver{
+    position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+    transition:border-color .18s,box-shadow .18s
+  }
+  .ver:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+  .ver .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .ver .mark{
+    width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:15px;color:#fff;letter-spacing:-.5px;
+    background:linear-gradient(140deg,#3b7bf6,#6aa8ff)
+  }
+  .ver.alt .mark{background:linear-gradient(140deg,#ef6fb0,#f89a6b)}
+  .ver .who{display:flex;flex-direction:column;line-height:1.3}
+  .ver .who b{font-size:17px;font-weight:800}
+  .ver .who span{font-size:12.5px;color:var(--mute)}
+  .ver .desc{font-size:13.8px;color:var(--sub);min-height:44px}
+  .specs{list-style:none;margin:16px 0 20px;display:grid;gap:8px}
+  .specs li{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .specs li span:first-child{color:var(--mute)}
+  .specs li span:last-child{color:var(--ink);font-weight:600;text-align:right}
+  .ver .btn{margin-top:auto;width:100%;padding:13px 18px}
+  .ver .note{font-size:11.5px;color:var(--mute);text-align:center;margin-top:10px}
+  .badge-hot{
+    position:absolute;top:-10px;right:16px;font-size:11px;font-weight:700;color:#fff;
+    padding:3px 10px;border-radius:999px;background:linear-gradient(96deg,var(--blue),var(--pink))
+  }
+
+  /* ===== 功能 ===== */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tile{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;
+    transition:background .18s,transform .18s
+  }
+  .tile:hover{transform:translateY(-3px);background:var(--surface)}
+  .tile .ic{
+    width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    background:var(--surface);border:1px solid var(--line);font-size:19px;margin-bottom:14px
+  }
+  .tile b{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+  .tile p{font-size:13px;color:var(--sub)}
+
+  /* ===== 流程 ===== */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+  .flow .st{position:relative;padding:0 18px 0 0}
+  .flow .st:last-child{padding-right:0}
+  .flow .num{
+    font-size:12px;font-weight:800;color:var(--blue);letter-spacing:1px;margin-bottom:10px;display:block
+  }
+  .flow .st b{display:block;font-size:15.5px;margin-bottom:6px}
+  .flow .st p{font-size:13px;color:var(--sub)}
+  .flow .st::before{
+    content:"";position:absolute;left:0;right:0;top:-14px;height:2px;
+    background:linear-gradient(90deg,var(--blue),var(--pink));
+    opacity:.55;border-radius:2px
+  }
 
   /* ===== 页脚 ===== */
-  footer{border-top:1px solid var(--border);padding:32px 0}
-  .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--text-mute);font-size:14px}
-  .foot .links{display:flex;gap:22px}
-  .foot a:hover{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:30px 0 36px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+  .foot .l{display:flex;gap:20px}
+  .foot a:hover{color:var(--ink)}
 
   /* ===== 响应式 ===== */
-  @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr;padding:52px 0}
-    .hero-art{order:-1}
-    .hero-art img{width:180px;height:180px}
-    .hero h1{font-size:36px}
-    .feature-grid{grid-template-columns:repeat(2,1fr)}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .nav-links{display:none}
+  @media (max-width:900px){
+    .navlinks{display:none}
+    .shots,.vers{grid-template-columns:1fr}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .flow{grid-template-columns:1fr 1fr;gap:26px 18px}
+    .flow .st::before{display:none}
+    section{padding:52px 0}
+    .hero{padding:56px 0 44px}
   }
-  @media (max-width:600px){
-    .container{padding:0 20px}
-    .feature-grid,.steps{grid-template-columns:1fr}
-    .hero h1{font-size:29px}
-    .hero p.sub{font-size:16px}
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .grid4,.flow{grid-template-columns:1fr}
+    .lead{font-size:15.5px}
+    .btn{width:100%}
+    .cta{flex-direction:column}
+    .specs li{font-size:12.5px}
   }
 </style>
 </head>
 <body>
 
-<!-- ===== 顶部导航 ===== -->
+<!-- ===== 导航 ===== -->
 <header>
-  <div class="container nav">
-    <a class="brand" href="#home">
-      <img src="logo.png" alt="PackaPro">
-      <span>PackaPro</span>
-    </a>
-    <nav class="nav-links">
-      <a href="#home" class="active">首页</a>
-      <a href="#features">功能介绍</a>
-      <a href="#faq">常见问题</a>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="logo.png" alt="PackaPro 图标"><span>PackaPro</span></a>
+    <nav class="navlinks">
+      <a href="#top" class="on">概览</a>
+      <a href="#shots">界面预览</a>
+      <a href="#versions">两个版本</a>
+      <a href="#features">功能</a>
     </nav>
-    <div class="nav-extra">
-      <button class="theme-toggle" id="themeToggle" aria-label="切换主题"><span class="knob" id="knob">🌙</span></button>
-    </div>
+    <button class="themebtn" id="themeBtn" aria-label="切换深浅色"><span class="dot" id="themeDot">☀</span></button>
   </div>
 </header>
 
 <!-- ===== Hero ===== -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="badge">🧰 网页打包工具 · Windows 桌面端 / Android 端</div>
-      <h1>PackaPro</h1>
-      <p class="sub">把 HTML / 网页 / Vue / React 项目打包成桌面软件和安卓 APP。项目管理、配置、预览、一键发布，一个窗口全部完成。</p>
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="https://github.com/ShenHai-Git/PackaPro-Android/releases/download/PackaPro-1.0.0/PackaPro-1.0.0.exe" download="PackaPro-1.0.0.exe">立即下载</a>
-        <a class="btn btn-ghost" href="#features">查看功能</a>
-      </div>
-      <div class="hero-meta">
-        <div class="m"><b>v1.0.0</b>当前版本</div>
-        <div class="m"><b>Windows / Android</b>支持平台</div>
-        <div class="m"><b>单窗口</b>操作流程</div>
-      </div>
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="tag"><i></i>两个版本 · 纯本地运行 · 无需注册</span>
+    <h1>把任意网页，<em>变成自己的软件</em></h1>
+    <p class="lead">PackaPro 负责把网页打包成 Windows 桌面程序和安卓 APK；WebToIPA 负责一键产出 iOS 用的 IPA。同一套思路，覆盖三端。</p>
+    <div class="cta">
+      <a class="btn btn-a" href="https://github.com/ShenHai-Git/PackaPro-Android/releases/download/PackaPro-1.0.0/PackaPro-1.0.0.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        <span>下载 PackaPro</span>
+      </a>
+      <a class="btn btn-b" href="https://github.com/ShenHai-Git/webtoipa/releases/download/WebToIPA-1.0/WebToIPA-1.0.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        <span>下载 WebToIPA</span>
+      </a>
     </div>
-    <div class="hero-art">
-      <img src="logo.png" alt="PackaPro 图标">
+    <div class="facts">
+      <div class="fact"><span>版本</span><b>v1.0</b></div>
+      <div class="fact"><span>平台</span><b>Windows</b></div>
+      <div class="fact"><span>可出包</span><b>exe / APK / IPA</b></div>
+      <div class="fact"><span>安装方式</span><b>免安装直开</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 界面预览 ===== -->
+<section class="soft" id="shots">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Interface</span>
+      <h2>界面长什么样，先看清楚再下载</h2>
+      <p>下面两张是软件真实界面：左边是 PackaPro 的「软件配置」，右边是 WebToIPA 的「网页 → iOS 应用」。参数照着填，剩下的交给软件。</p>
+    </div>
+
+    <div class="shots">
+      <!-- 截图 1：PackaPro -->
+      <figure class="shot">
+        <div class="bar">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="name">PackaPro · 软件配置</span>
+        </div>
+        <img class="pic" src="shot-packapro.png" alt="PackaPro 软件配置界面截图" loading="lazy">
+        <figcaption class="cap">
+          <h3>软件配置：一行一行填，所见即所得</h3>
+          <p>软件名称、网站地址、软件标识、版本号一屏填完。</p>
+          <ul>
+            <li><s>✓</s><span>窗口模式可选桌面端 / iPhone / Android / iPad，窗口大小随手改</span></li>
+            <li><s>✓</s><span>圆角图标、窗口保持、单例模式，勾一下就是一个原生感的壳</span></li>
+            <li><s>✓</s><span>保存 → 预览 → 发布，三个按钮走完全流程</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 截图 2：WebToIPA -->
+      <figure class="shot">
+        <div class="bar">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="name">WebToIPA · 网页 → 多端应用</span>
+        </div>
+        <img class="pic" src="shot-webtoipa.png" alt="WebToIPA 网页转 iOS 应用界面截图" loading="lazy">
+        <figcaption class="cap">
+          <h3>网页 → iOS 应用：填网址就能出 IPA</h3>
+          <p>应用信息只需网址、名称、Bundle ID 和图标。</p>
+          <ul>
+            <li><s>✓</s><span>GitHub 授权只填一次，授权码浏览器点一下就生成</span></li>
+            <li><s>✓</s><span>打包内容可勾 iOS IPA、安卓 APK、免签桌面图标</span></li>
+            <li><s>✓</s><span>云端编译后自动下载到本机输出目录，含日志窗口</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 两个版本 ===== -->
+<section id="versions">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Downloads</span>
+      <h2>两个版本，按需要选一个</h2>
+      <p>都是 Windows 程序，下载后双击就能用，不需要额外装运行环境。想两端都出包，就两个都下。</p>
+    </div>
+
+    <div class="vers">
+      <!-- 版本一 -->
+      <div class="ver">
+        <span class="badge-hot">桌面 + 安卓</span>
+        <div class="top">
+          <span class="mark">PP</span>
+          <span class="who"><b>PackaPro</b><span>网页打包成桌面软件 / 安卓 App</span></span>
+        </div>
+        <p class="desc">本地完成配置、预览与打包，产出带自定义图标的 exe 和可直装的 APK。</p>
+        <ul class="specs">
+          <li><span>版本</span><span>1.0.0</span></li>
+          <li><span>平台</span><span>Windows 10 / 11</span></li>
+          <li><span>安装包</span><span>约 68 MB</span></li>
+          <li><span>产出</span><span>exe · APK</span></li>
+        </ul>
+        <a class="btn btn-a" href="https://github.com/ShenHai-Git/PackaPro-Android/releases/download/PackaPro-1.0.0/PackaPro-1.0.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          <span>下载 PackaPro 1.0.0</span>
+        </a>
+        <p class="note">GitHub 官方下载地址，浏览器提示「不常见下载」时选保留</p>
+      </div>
+
+      <!-- 版本二 -->
+      <div class="ver alt">
+        <span class="badge-hot">iOS 打包</span>
+        <div class="top">
+          <span class="mark">WI</span>
+          <span class="who"><b>WebToIPA</b><span>网页 → iOS 应用，一键出 IPA</span></span>
+        </div>
+        <p class="desc">授权一次 GitHub，软件自动建仓、云端编译，把 IPA 和 APK 取回本地。</p>
+        <ul class="specs">
+          <li><span>版本</span><span>1.0</span></li>
+          <li><span>平台</span><span>Windows 10 / 11</span></li>
+          <li><span>安装包</span><span>约 33 MB</span></li>
+          <li><span>产出</span><span>IPA · APK</span></li>
+        </ul>
+        <a class="btn btn-b" href="https://github.com/ShenHai-Git/webtoipa/releases/download/WebToIPA-1.0/WebToIPA-1.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          <span>下载 WebToIPA 1.0</span>
+        </a>
+        <p class="note">需要自备 GitHub 账号，免费额度内可反复编译</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== 功能 ===== -->
-<section class="features" id="features">
-  <div class="container">
-    <div class="section-head left">
-      <div class="eyebrow">Features</div>
-      <h2>一个软件，从录入网址到装到别人电脑上</h2>
-      <p>不依赖云构建服务，配置、打包、签名全部在本机完成。</p>
+<section class="soft" id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Features</span>
+      <h2>不用碰命令行，也能把网页做成软件</h2>
+      <p>配置、打包、签名全部在本机跑完，不依赖第三方云构建。</p>
     </div>
-    <div class="feature-grid">
-      <div class="card">
-        <div class="icon">🗂️</div>
-        <h3>多项目管理</h3>
-        <p>每个项目独立保存名称、网址、包名与图标，列表页一眼看到平台角标（桌面 / APK）。</p>
-      </div>
-      <div class="card">
-        <div class="icon">📝</div>
-        <h3>七行配置表单</h3>
-        <p>软件名称、网址、版本号、包名、图标、窗口尺寸、描述，桌面与移动端字段自动切换。</p>
-      </div>
-      <div class="card">
-        <div class="icon">👁️</div>
-        <h3>即时预览</h3>
-        <p>填完直接在内置 WebView2 窗口里看效果，链接在新窗口打开、外链自动拦截，所见即所得。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🖥️</div>
-        <h3>桌面端打包</h3>
-        <p>生成带自定义图标的 exe；外层用中文名，内部程序集统一为 ASCII 名，避免 apphost 内嵌中文失败的坑。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🤖</div>
-        <h3>本地出 APK</h3>
-        <p>javac → d8 → aapt2 → zipalign → apksigner 全在本地跑，签名沿用本机 keystore，出的包能直接装。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔐</div>
-        <h3>真实账号登录</h3>
-        <p>GitHub（设备码流程）与 QQ 授权都是走官方 OAuth，不假登录；登录后头像、项目数量、Token 打码一并显示。</p>
-      </div>
+    <div class="grid4">
+      <div class="tile"><div class="ic">🗂️</div><b>多项目管理</b><p>每个项目独立存名称、网址、包名与图标，列表带平台角标。</p></div>
+      <div class="tile"><div class="ic">📝</div><b>表单化配置</b><p>桌面与移动端字段自动切换，不用记参数格式。</p></div>
+      <div class="tile"><div class="ic">👁️</div><b>即时预览</b><p>内置 WebView2 窗口直接看效果，外链自动拦截。</p></div>
+      <div class="tile"><div class="ic">🚀</div><b>本地出包</b><p>exe 与 APK 都在本机生成，签名沿用本机 keystore。</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 四步流程 ===== -->
-<section class="how" id="faq">
-  <div class="container">
-    <div class="section-head left">
-      <div class="eyebrow">How it works</div>
-      <h2>四步拿到自己的软件</h2>
+<!-- ===== 流程 ===== -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">How it works</span>
+      <h2>四步拿到自己的安装包</h2>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-no">STEP 01</div>
-        <h3>新建项目</h3>
-        <p>点右上角「+」，填软件名称和网址，选桌面或移动端。</p>
-      </div>
-      <div class="step">
-        <div class="step-no">STEP 02</div>
-        <h3>配好参数</h3>
-        <p>包名、版本号、图标、窗口尺寸按需改，预览里先看一遍。</p>
-      </div>
-      <div class="step">
-        <div class="step-no">STEP 03</div>
-        <h3>点发布</h3>
-        <p>选输出目录，等进度条走完，得到 exe 或 APK。</p>
-      </div>
-      <div class="step">
-        <div class="step-no">STEP 04</div>
-        <h3>装到电脑 / 手机</h3>
-        <p>exe 直接双击安装；APK 传到手机安装即可。</p>
-      </div>
+    <div class="flow">
+      <div class="st"><span class="num">STEP 01</span><b>填网址</b><p>新建项目，把要打包的网页地址粘进去。</p></div>
+      <div class="st"><span class="num">STEP 02</span><b>配参数</b><p>名称、包名、版本、图标、窗口尺寸按需改。</p></div>
+      <div class="st"><span class="num">STEP 03</span><b>点发布</b><p>选输出目录，等进度条走完得到 exe 或 APK。</p></div>
+      <div class="st"><span class="num">STEP 04</span><b>装到设备</b><p>exe 双击即开；APK 传手机安装；IPA 走签名安装。</p></div>
     </div>
   </div>
 </section>
 
 <!-- ===== 页脚 ===== -->
 <footer>
-  <div class="container foot">
-    <div>© 2026 PackaPro · 网页打包桌面软件与安卓 APP</div>
-    <div class="links">
-      <a href="#features">功能介绍</a>
-      <a href="#faq">常见问题</a>
-    </div>
+  <div class="wrap foot">
+    <span>© 2026 PackaPro · 网页打包桌面软件与移动应用</span>
+    <span class="l"><a href="#shots">界面预览</a><a href="#versions">下载</a><a href="#features">功能</a></span>
   </div>
 </footer>
 
 <script>
-  // 主题切换（记忆偏好）
-  const root = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  const knob = document.getElementById('knob');
+  // 深浅色记忆
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var dot = document.getElementById('themeDot');
   function applyTheme(t){
     root.setAttribute('data-theme', t);
-    knob.textContent = t === 'dark' ? '☀️' : '🌙';
+    dot.textContent = t === 'dark' ? '☾' : '☀';
     try{ localStorage.setItem('packapro-theme', t); }catch(e){}
   }
-  let saved = 'light';
+  var saved = 'light';
   try{ saved = localStorage.getItem('packapro-theme') || 'light'; }catch(e){}
   applyTheme(saved);
-  toggle.addEventListener('click', () => {
+  btn.addEventListener('click', function(){
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
-  // 导航高亮随滚动切换
-  const links = document.querySelectorAll('.nav-links a');
-  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
-  window.addEventListener('scroll', () => {
-    let idx = 0;
-    sections.forEach((s, i) => { if(s && s.getBoundingClientRect().top <= 120) idx = i; });
-    links.forEach((a, i) => a.classList.toggle('active', i === idx));
-  });
+  // 导航高亮
+  var links = document.querySelectorAll('.navlinks a');
+  var secs = [];
+  for (var i = 0; i < links.length; i++){
+    secs.push(document.querySelector(links[i].getAttribute('href')));
+  }
+  window.addEventListener('scroll', function(){
+    var idx = 0;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].getBoundingClientRect().top <= 140) idx = i;
+    }
+    for (var j = 0; j < links.length; j++){
+      links[j].className = (j === idx ? 'on' : '');
+    }
+  }, { passive: true });
 </script>
 </body>
 </html>
